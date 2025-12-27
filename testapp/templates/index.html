@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Bookstore</title>
+
+<!-- Bootstrap & Icons -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+<div class="container-xl mt-4">
+    <h3 class="mb-3 text-center">Online Bookstore</h3>
+
+    <!-- ADD BOOK FORM -->
+    <div class="form-box mb-4">
+        <h5>Add Book</h5>
+        <form method="post" action="{% url 'add_book' %}">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Title" required>
+            <input type="text" name="author" placeholder="Author" required>
+            <input type="number" name="price" placeholder="Price" required>
+            <input type="date" name="published_date" required>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+
+    <!-- BOOK LIST TABLE -->
+    <table class="table table-striped table-hover table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Published Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for book in book_list %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.price }}</td>
+                <td>{{ book.published_date }}</td>
+                <td>
+                    <!-- EDIT BUTTON triggers modal -->
+                    <a href="#" class="edit" data-toggle="modal" data-target="#editModal{{ book.id }}">
+                        <i class="material-icons">&#xE254;</i>
+                    </a>
+                    <!-- DELETE -->
+                    <a href="{% url 'delete_book' book.id %}" class="delete"
+                       onclick="return confirm('Are you sure you want to delete?');">
+                        <i class="material-icons">&#xE872;</i>
+                    </a>
+                </td>
+            </tr>
+
+            <!-- EDIT MODAL -->
+            <div class="modal fade" id="editModal{{ book.id }}" tabindex="-1" role="dialog" aria-labelledby="editModalLabel{{ book.id }}" aria-hidden="true">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <form method="post" action="{% url 'edit_book' book.id %}">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="editModalLabel{{ book.id }}">Edit Book</h5>
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" name="title" value="{{ book.title }}" class="form-control mb-2" required>
+                        <input type="text" name="author" value="{{ book.author }}" class="form-control mb-2" required>
+                        <input type="number" name="price" value="{{ book.price }}" class="form-control mb-2" required>
+                        <input type="date" name="published_date" value="{{ book.published_date }}" class="form-control mb-2" required>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                      <button type="submit" class="btn btn-primary">Update</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+        {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No books available</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

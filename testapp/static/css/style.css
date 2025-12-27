@@ -1,0 +1,35 @@
+body {
+    background: #f5f6fa;
+    font-family: Roboto;
+}
+
+.form-box {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.form-box button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.edit i {
+    color: #007bff;
+    margin-right: 10px;
+}
+
+.delete i {
+    color: red;
+}
